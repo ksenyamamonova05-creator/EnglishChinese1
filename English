@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по китайскому и английскому языкам | Ваше Имя</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #de2910, #00247d);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffde59;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #de2910;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #b3210d;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #00247d;
+        }
+        
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .profile-img {
+            width: 100%;
+            border-radius: 50%;
+            border: 5px solid #00247d;
+        }
+        
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: #f4f4f4;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card.chinese {
+            border-top: 4px solid #de2910;
+        }
+        
+        .service-card.english {
+            border-top: 4px solid #00247d;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .price-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #00247d;
+        }
+        
+        .price-card.featured {
+            border-color: #de2910;
+            transform: scale(1.05);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #00247d;
+            margin: 1rem 0;
+        }
+        
+        .price-card.featured .price {
+            color: #de2910;
+        }
+        
+        /* Achievements */
+        .achievements {
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            color: #de2910;
+            font-weight: bold;
+        }
+        
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .contact-form textarea {
+            height: 120px;
+        }
+        
+        .contact-info {
+            background: #f4f4f4;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Репетитор языков</div>
+                <ul class="nav-links">
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#pricing">Цены</a></li>
+                    <li><a href="#achievements">Результаты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Репетитор по китайскому и английскому языкам</h1>
+                <p>Индивидуальные занятия для детей и взрослых. Подготовка к экзаменам, разговорная практика, эффективная методика обучения</p>
+                <a href="#contact" class="btn">Записаться на пробный урок</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-content">
+                <div>
+                    <img src="https://via.placeholder.com/300" alt="Ваше Имя" class="profile-img">
+                </div>
+                <div>
+                    <h3>Ваше Имя</h3>
+                    <p>Опытный репетитор с современным подходом к обучению языкам. Считаю, что изучение языка должно быть интересным и практичным!</p>
+                    
+                    <p><strong>🏆 Английский язык:</strong><br>
+                    • Уровень C1 (подтвержденный сертификат ВШЭ)<br>
+                    • Дополнительная микро-квалификация по майнору "Язык, культура и преподавание иностранных языков"<br>
+                    • Опыт путешествий по разным странам с практикой языка</p>
+                    
+                    <p><strong>🎌 Китайский язык:</strong><br>
+                    • Востоковед, студент программы "Востоковедение" в НИУ ВШЭ<br>
+                    • Сертификат HSK 4 уровня<br>
+                    • Погружение в китайскую культуру и язык</p>
+                    
+                    <p><strong>🎯 Мой подход:</strong><br>
+                    Делаю акцент на разговорную практику и реальное использование языка. Мои ученики начинают говорить на китайском уже после первых занятий!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: #f4f4f4;">
+        <div class="container">
+            <h2 class="section-title">Услуги</h2>
+            <div class="services-grid">
+                <div class="service-card chinese">
+                    <div class="service-icon">中文</div>
+                    <h3>Китайский язык</h3>
+                    <p>• Индивидуальные занятия для всех уровней<br>
+                       • Подготовка к HSK<br>
+                       • Разговорная практика с первого занятия<br>
+                       • Китайская культура и иероглифика<br>
+                       • Интенсивный курс для начинающих</p>
+                </div>
+                <div class="service-card english">
+                    <div class="service-icon">EN</div>
+                    <h3>Английский язык</h3>
+                    <p>• Общий английский для всех уровней<br>
+                       • Подготовка к ОГЭ/ЕГЭ<br>
+                       • Разговорный английский для путешествий<br>
+                       • Бизнес-английский<br>
+                       • Подготовка к международным экзаменам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Стоимость занятий</h2>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Разовое занятие</h3>
+                    <div class="price">1 500 ₽/60 мин</div>
+                    <ul style="list-style: none; margin: 1rem 0;">
+                        <li>✓ Индивидуальный подход</li>
+                        <li>✓ Все материалы включены</li>
+                        <li>✓ Гибкое расписание</li>
+                    </ul>
+                </div>
+                
+                <div class="price-card featured">
+                    <h3>Пакет 8 занятий</h3>
+                    <div class="price">10 000 ₽</div>
+                    <p><strong>1 250 ₽/занятие</strong></p>
+                    <ul style="list-style: none; margin: 1rem 0;">
+                        <li>✓ Экономия 2 000 ₽</li>
+                        <li>✓ Персональная программа</li>
+                        <li>✓ Домашние задания</li>
+                        <li>✓ Прогресс отчеты</li>
+                    </ul>
+                </div>
+                
+                <div class="price-card">
+                    <h3>Пакет 4 занятия</h3>
+                    <div class="price">5 500 ₽</div>
+                    <p><strong>1 375 ₽/занятие</strong></p>
+                    <ul style="list-style: none; margin: 1rem 0;">
+                        <li>✓ Экономия 500 ₽</li>
+                        <li>✓ Регулярные занятия</li>
+                        <li>✓ Поддержка между уроками</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title">Мои результаты</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <p>Учеников начинают говорить на китайском после 2-х занятий</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <p>Учеников успешно сдали ОГЭ и ЕГЭ</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">HSK4</div>
+                    <p>Мой уровень китайского с подтвержденным сертификатом</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">C1</div>
+                    <p>Уровень английского с сертификатом ВШЭ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: #f4f4f4;">
+        <div class="container">
+            <h2 class="section-title">Записаться на занятие</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Ваш email" required>
+                        <input type="tel" placeholder="Ваш телефон">
+                        <select style="width: 100%; padding: 12px; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <option>Выберите язык</option>
+                            <option>Китайский язык</option>
+                            <option>Английский язык</option>
+                        </select>
+                        <textarea placeholder="Ваши пожелания или вопросы"></textarea>
+                        <button type="submit" class="btn" style="border: none; cursor: pointer;">Отправить заявку</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Контакты</h3>
+                    <p><strong>Телефон:</strong><br>+7 (XXX) XXX-XX-XX</p>
+                    <p><strong>Email:</strong><br>your.email@example.com</p>
+                    <p><strong>Telegram/WhatsApp:</strong><br>@your_username</p>
+                    <p><strong>Формат занятий:</strong><br>Онлайн (Zoom/Skype)</p>
+                    <p><strong>Расписание:</strong><br>Пн-Пт: 9:00-21:00<br>Сб-Вс: 10:00-18:00</p>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 5px;">
+                        <strong>🎁 Первый пробный урок:</strong><br>
+                        30 минут - бесплатно!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Репетитор по китайскому и английскому языкам. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваша заявка отправлена. Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
